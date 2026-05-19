@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf8f3;
+  --bg-2: #f2ede2;
+  --bg-3: #eae3d2;
+  --ink: #1a1612;
+  --ink-2: #3a342c;
+  --muted: #807769;
+  --line: #d8d2c4;
+  --line-2: #e6e0d0;
+  --accent: #8b6f47;
+  --accent-2: #5c4a32;
+  --good: #4a6b3a;
+  --warn: #b45b3e;
+  --serif: var(--font-instrument-serif), Georgia, serif;
+  --sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  padding: 14px 22px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  transition: background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-2);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 13px 21px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-2);
+}
+
+.ph {
+  background: repeating-linear-gradient(135deg, #efe9da 0 12px, #e8e1cf 12px 24px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph::after {
+  content: attr(data-label);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(60, 50, 40, 0.5);
+  text-transform: uppercase;
+}
+
+.ph.warm {
+  background: repeating-linear-gradient(135deg, #ddd0b3 0 14px, #d4c5a2 14px 28px);
+}
+
+.ph.dark {
+  background: repeating-linear-gradient(135deg, #2c2520 0 14px, #261f1a 14px 28px);
+}
+
+.ph.dark::after {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.field-underline {
+  border: 0;
+  border-bottom: 1.4px solid var(--ink);
+  padding: 8px 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--ink);
+  width: 100%;
+}
+
+.field-box {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-hide {
+  scrollbar-width: none;
+}
+
+@keyframes skywood-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes skywood-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skywood-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes skywood-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes skywood-image-fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.smart-image-fadein {
+  animation: skywood-image-fadein 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+  animation: skywood-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: skywood-fade-in 0.7s ease-out both;
+}
+
+.animate-scale-in {
+  animation: skywood-scale-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.product-card-link {
+  display: block;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card-link:hover .smart-image-zoom {
+  transform: scale(1.05);
+}
+
+.smart-image-zoom {
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.hover-lift {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-primary {
+  transition: background 250ms ease, transform 250ms ease, gap 250ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-2);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-primary svg {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-ghost {
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.skywood-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(216, 210, 196, 0) 0%,
+    rgba(216, 210, 196, 0.5) 50%,
+    rgba(216, 210, 196, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: skywood-shimmer 2.4s linear infinite;
+}

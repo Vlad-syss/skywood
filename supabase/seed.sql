@@ -1,0 +1,82 @@
+insert into categories (id, slug, name, sort) values
+  ('00000000-0000-0000-0000-000000000001', 'furniture', 'Furniture', 1),
+  ('00000000-0000-0000-0000-000000000002', 'kitchen', 'Kitchen', 2),
+  ('00000000-0000-0000-0000-000000000003', 'decor', 'Decor', 3),
+  ('00000000-0000-0000-0000-000000000004', 'gifts', 'Gifts', 4),
+  ('00000000-0000-0000-0000-000000000005', 'custom', 'Custom', 5)
+on conflict (slug) do update set name = excluded.name, sort = excluded.sort;
+
+insert into products (id, slug, name, description, category_id, price_usd, material, badge, stock, model_url, image_url, swatches) values
+  ('10000000-0000-0000-0000-000000000001', 'polissia-oak-table',
+   'Polissia Oak Table',
+   'A dining table made from solid Ukrainian oak. The 40 mm thick top is cut from a single log, with a natural grain and soft, rounded edges.',
+   '00000000-0000-0000-0000-000000000001', 650, 'Oak, natural oil', 'NEW', 4,
+   '/models/wooden-table.glb',
+   'https://images.unsplash.com/photo-1604578762246-41134e37f9cc?w=900&q=80&auto=format&fit=crop',
+   '["#8b6f47","#3a2a1a","#d4b896"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000002', 'branch-ash-chair',
+   'Branch Ash Chair',
+   'Hand-shaped ash chair with a sculpted seat. Light, sturdy, ages beautifully.',
+   '00000000-0000-0000-0000-000000000001', 170, 'Ash, white soap finish', null, 12,
+   '/models/wooden-chair.glb',
+   'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80&auto=format&fit=crop',
+   '["#a87a4a","#d4b896"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000003', 'orchid-walnut-shelf',
+   'Orchid Walnut Shelf',
+   'A floating walnut shelf with hidden mounts. Holds books, plants, ceramics.',
+   '00000000-0000-0000-0000-000000000001', 130, 'Walnut', null, 9,
+   '/models/wooden-table.glb',
+   'https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=900&q=80&auto=format&fit=crop',
+   '["#3a2a1a","#5c4a32"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000004', 'canyon-cutting-board',
+   'Canyon Cutting Board',
+   'End-grain oak board sealed with beeswax. Safe for food contact, self-healing.',
+   '00000000-0000-0000-0000-000000000002', 34, 'Oak, beeswax', 'BEST', 22,
+   null,
+   'https://images.unsplash.com/photo-1581443384220-89f4e6dcde7e?w=900&q=80&auto=format&fit=crop',
+   '["#8b6f47"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000005', 'sun-bird-brass-lamp',
+   'Sun Bird Brass Lamp',
+   'Beech base with hand-polished brass arm. Warm, directional light.',
+   '00000000-0000-0000-0000-000000000003', 84, 'Beech + brass', null, 6,
+   '/models/wooden-table.glb',
+   'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=80&auto=format&fit=crop',
+   '["#d4b896","#c9a86a"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000006', 'lada-jewelry-box',
+   'Lada Jewelry Box',
+   'Walnut box lined with raw silk. Hidden magnetic catch, four compartments.',
+   '00000000-0000-0000-0000-000000000004', 55, 'Walnut, silk', null, 8,
+   null,
+   'https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?w=900&q=80&auto=format&fit=crop',
+   '["#3a2a1a"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000007', 'log-trivet',
+   'Log Trivet',
+   'Heat-proof oak trivet. The grain you put hot pots on.',
+   '00000000-0000-0000-0000-000000000002', 20, 'Oak', null, 30,
+   null,
+   'https://images.unsplash.com/photo-1604335079891-d2eaf2ad0c0a?w=900&q=80&auto=format&fit=crop',
+   '["#8b6f47"]'::jsonb),
+
+  ('10000000-0000-0000-0000-000000000008', 'sickle-candle-holder',
+   'Sickle Candle Holder',
+   'Ash candle holder with a brass cup. For long, slow evenings.',
+   '00000000-0000-0000-0000-000000000003', 51, 'Ash + brass', 'LIMITED', 3,
+   null,
+   'https://images.unsplash.com/photo-1602874801006-e26c4b9d2426?w=900&q=80&auto=format&fit=crop',
+   '["#a87a4a"]'::jsonb)
+on conflict (slug) do update
+  set name = excluded.name,
+      description = excluded.description,
+      price_usd = excluded.price_usd,
+      material = excluded.material,
+      badge = excluded.badge,
+      stock = excluded.stock,
+      model_url = excluded.model_url,
+      image_url = excluded.image_url,
+      swatches = excluded.swatches;

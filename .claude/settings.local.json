@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "PowerShell($src = \"C:\\\\Users\\\\Vladyslav\\\\.claude\\\\projects\\\\c--Users-Vladyslav-OneDrive-Desktop-repos-skywood\\\\58d79275-8126-41c9-8aac-6ae18ee4407b\\\\tool-results\\\\webfetch-1779114606308-gvy9yw.bin\"; $dst = \"C:\\\\Users\\\\Vladyslav\\\\.claude\\\\projects\\\\c--Users-Vladyslav-OneDrive-Desktop-repos-skywood\\\\design-extract\"; if \\(Test-Path $dst\\) { Remove-Item -Recurse -Force $dst }; New-Item -ItemType Directory -Force -Path $dst | Out-Null; $tarPath = Join-Path $dst \"design.tar\"; $fs = [System.IO.File]::OpenRead\\($src\\); $gz = New-Object System.IO.Compression.GZipStream\\($fs, [System.IO.Compression.CompressionMode]::Decompress\\); $out = [System.IO.File]::Create\\($tarPath\\); $gz.CopyTo\\($out\\); $out.Close\\(\\); $gz.Close\\(\\); $fs.Close\\(\\); tar -xf $tarPath -C $dst; Remove-Item $tarPath; Get-ChildItem -Recurse $dst | Select-Object FullName, Length)",
+      "Bash(npm run *)",
+      "Bash(NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder_anon NEXT_PUBLIC_SITE_URL=http://localhost:3000 npx next build)",
+      "Bash(NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder_anon NEXT_PUBLIC_SITE_URL=http://localhost:3000 npx next dev)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
